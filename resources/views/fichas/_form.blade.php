@@ -1,3 +1,13 @@
+@if ($errors->any())
+    <div class="alert alert-danger" role="alert">
+        <strong>No se pudo guardar la ficha. Revisá estos datos:</strong>
+        <ul class="mb-0 mt-1">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 @php
     $f = $ficha ?? null;
 
@@ -86,7 +96,8 @@
         </div>
         <div class="col-md-6">
             <label for="vacunas_aplicadas" class="form-label">Detalles</label>
-            <input type="text" class="form-control" id="vacunas_aplicadas" name="vacunas_aplicadas" {{ \App\Support\Campos::atributos('vacunas_aplicadas') }} placeholder="Detalles de vacunas" value="{{ old('vacunas_aplicadas', $f->vacunas_aplicadas ?? '') }}">
+            <input type="text" class="form-control @error('vacunas_aplicadas') is-invalid @enderror" id="vacunas_aplicadas" name="vacunas_aplicadas" {{ \App\Support\Campos::atributos('vacunas_aplicadas') }} placeholder="Detalles de vacunas" value="{{ old('vacunas_aplicadas', $f->vacunas_aplicadas ?? '') }}">
+            @error('vacunas_aplicadas') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
     </div>
 </div>
@@ -96,15 +107,18 @@
     <div class="row g-3">
         <div class="col-md-4">
             <label for="fecha_desparasitacion" class="form-label">Última desparasitación</label>
-            <input type="date" max="{{ now()->format('Y-m-d') }}" class="form-control" id="fecha_desparasitacion" name="fecha_desparasitacion" value="{{ old('fecha_desparasitacion', optional($f?->fecha_desparasitacion)->format('Y-m-d')) }}">
+            <input type="date" max="{{ now()->format('Y-m-d') }}" class="form-control @error('fecha_desparasitacion') is-invalid @enderror" id="fecha_desparasitacion" name="fecha_desparasitacion" value="{{ old('fecha_desparasitacion', optional($f?->fecha_desparasitacion)->format('Y-m-d')) }}">
+            @error('fecha_desparasitacion') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="droga_desparasitacion" class="form-label">Droga</label>
-            <input type="text" class="form-control" id="droga_desparasitacion" name="droga_desparasitacion" {{ \App\Support\Campos::atributos('droga_desparasitacion') }} placeholder="Nombre de la droga" value="{{ old('droga_desparasitacion', $f->droga_desparasitacion ?? '') }}">
+            <input type="text" class="form-control @error('droga_desparasitacion') is-invalid @enderror" id="droga_desparasitacion" name="droga_desparasitacion" {{ \App\Support\Campos::atributos('droga_desparasitacion') }} placeholder="Nombre de la droga" value="{{ old('droga_desparasitacion', $f->droga_desparasitacion ?? '') }}">
+            @error('droga_desparasitacion') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="producto_desparasitacion" class="form-label">Producto</label>
-            <input type="text" class="form-control" id="producto_desparasitacion" name="producto_desparasitacion" {{ \App\Support\Campos::atributos('producto_desparasitacion') }} placeholder="Nombre del producto" value="{{ old('producto_desparasitacion', $f->producto_desparasitacion ?? '') }}">
+            <input type="text" class="form-control @error('producto_desparasitacion') is-invalid @enderror" id="producto_desparasitacion" name="producto_desparasitacion" {{ \App\Support\Campos::atributos('producto_desparasitacion') }} placeholder="Nombre del producto" value="{{ old('producto_desparasitacion', $f->producto_desparasitacion ?? '') }}">
+            @error('producto_desparasitacion') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
     </div>
 </div>
@@ -136,29 +150,35 @@
     <div class="row g-3 mb-3">
         <div class="col-md-4">
             <label for="fc" class="form-label">FC</label>
-            <input type="text" class="form-control" id="fc" name="fc" {{ \App\Support\Campos::atributos('fc') }} placeholder="FC" value="{{ old('fc', $f->fc ?? '') }}">
+            <input type="text" class="form-control @error('fc') is-invalid @enderror" id="fc" name="fc" {{ \App\Support\Campos::atributos('fc') }} placeholder="FC" value="{{ old('fc', $f->fc ?? '') }}">
+            @error('fc') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="temperatura" class="form-label">Temperatura (°C)</label>
-            <input type="text" class="form-control" id="temperatura" name="temperatura" {{ \App\Support\Campos::atributos('temperatura') }} placeholder="Temperatura" value="{{ old('temperatura', $f->temperatura ?? '') }}">
+            <input type="text" class="form-control @error('temperatura') is-invalid @enderror" id="temperatura" name="temperatura" {{ \App\Support\Campos::atributos('temperatura') }} placeholder="Temperatura" value="{{ old('temperatura', $f->temperatura ?? '') }}">
+            @error('temperatura') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="tllc" class="form-label">TLLC</label>
-            <input type="text" class="form-control" id="tllc" name="tllc" {{ \App\Support\Campos::atributos('tllc') }} placeholder="TLLC" value="{{ old('tllc', $f->tllc ?? '') }}">
+            <input type="text" class="form-control @error('tllc') is-invalid @enderror" id="tllc" name="tllc" {{ \App\Support\Campos::atributos('tllc') }} placeholder="TLLC" value="{{ old('tllc', $f->tllc ?? '') }}">
+            @error('tllc') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
     </div>
     <div class="row g-3">
         <div class="col-md-4">
             <label for="fr" class="form-label">FR</label>
-            <input type="text" class="form-control" id="fr" name="fr" {{ \App\Support\Campos::atributos('fr') }} placeholder="FR" value="{{ old('fr', $f->fr ?? '') }}">
+            <input type="text" class="form-control @error('fr') is-invalid @enderror" id="fr" name="fr" {{ \App\Support\Campos::atributos('fr') }} placeholder="FR" value="{{ old('fr', $f->fr ?? '') }}">
+            @error('fr') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="pulso" class="form-label">Pulso</label>
-            <input type="text" class="form-control" id="pulso" name="pulso" {{ \App\Support\Campos::atributos('pulso') }} placeholder="Pulso" value="{{ old('pulso', $f->pulso ?? '') }}">
+            <input type="text" class="form-control @error('pulso') is-invalid @enderror" id="pulso" name="pulso" {{ \App\Support\Campos::atributos('pulso') }} placeholder="Pulso" value="{{ old('pulso', $f->pulso ?? '') }}">
+            @error('pulso') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="col-md-4">
             <label for="relacion_entorno" class="form-label">Relación al entorno</label>
-            <input type="text" class="form-control" id="relacion_entorno" name="relacion_entorno" {{ \App\Support\Campos::atributos('relacion_entorno') }} placeholder="Relación al entorno" value="{{ old('relacion_entorno', $f->relacion_entorno ?? '') }}">
+            <input type="text" class="form-control @error('relacion_entorno') is-invalid @enderror" id="relacion_entorno" name="relacion_entorno" {{ \App\Support\Campos::atributos('relacion_entorno') }} placeholder="Relación al entorno" value="{{ old('relacion_entorno', $f->relacion_entorno ?? '') }}">
+            @error('relacion_entorno') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
     </div>
 </div>
